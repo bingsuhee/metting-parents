@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>상견례 — 김민수 · 이지영</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- Pretendard (Korean sans) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" as="style" crossorigin
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+<style>
+  /* ─────────────────────────────────────────────
+     디자인 토큰 — 폰트/크기/색은 여기서 한 번에 관리
+     ───────────────────────────────────────────── */
+  :root {
+    /* type scale (1920×1080) */
+    --type-display: 112px;
+    --type-title:   68px;
+    --type-section: 52px;
+    --type-subtitle: 40px;
+    --type-body:    32px;
+    --type-small:   26px;
+    --type-tag:     24px;
+
+    /* spacing */
+    --pad-x: 140px;
+    --pad-top: 110px;
+    --pad-bottom: 100px;
+    --gap-title: 56px;
+    --gap-item: 28px;
+
+    /* 연두 팔레트 */
+    --green:       #B6D472;   /* 키 컬러 */
+    --green-deep:  #5C7A2E;
+    --green-soft:  #EDF4D6;
+    --green-pale:  #F6FAE8;
+    --green-ink:   #3A4A1F;
+
+    --ink:        #232520;
+    --ink-soft:   #6A6E62;
+    --ink-faint:  #A8AB9D;
+    --line:       #E2E4D4;
+    --bg:         #FBFBF5;
+    --bg-card:    #FFFFFF;
+
+    --shadow-card: 0 1px 2px rgba(40,50,20,.04), 0 8px 24px rgba(40,50,20,.05);
+  }
+
+  /* deck-stage 정의 전 깜빡임 방지 */
+  deck-stage:not(:defined) { visibility: hidden; }
+
+  html, body {
+    margin: 0;
+    background: #111;            /* 레터박스 영역 */
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+                  "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ─── 슬라이드 공통 ──────────────────────── */
+  section.slide {
+    background: var(--bg);
+    color: var(--ink);
+    padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* 슬라이드 좌상단 미니 라벨 */
+  .slide-eyebrow {
+    font-size: var(--type-tag);
+    font-weight: 600;
+    letter-spacing: .14em;
+    color: var(--green-deep);
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .slide-eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 36px; height: 2px;
+    background: var(--green);
+    border-radius: 2px;
+  }
+
+  .slide-title {
+    font-size: var(--type-title);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    margin: 26px 0 0;
+    color: var(--ink);
+  }
+  .slide-title em {
+    font-style: normal;
+    color: var(--green-deep);
+    background: linear-gradient(transparent 64%, var(--green-soft) 64%);
+    padding: 0 4px;
+  }
+
+  .slide-subtitle {
+    font-size: var(--type-subtitle);
+    font-weight: 400;
+    color: var(--ink-soft);
+    margin-top: 18px;
+    letter-spacing: -0.01em;
+  }
+
+  /* ─── 표지(cover) ──────────────────────── */
+  .cover {
+    background:
+      radial-gradient(1400px 800px at 85% 110%, var(--green-soft), transparent 60%),
+      radial-gradient(900px 600px at -5% -10%, var(--green-pale), transparent 60%),
+      var(--bg);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--pad-top) var(--pad-x);
+  }
+  .cover-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    max-width: 1500px;
+  }
+  .cover-label {
+    font-size: 28px;
+    letter-spacing: .5em;
+    color: var(--green-deep);
+    font-weight: 500;
+    padding: 10px 24px 10px 30px;
+    border: 1px solid var(--green);
+    border-radius: 999px;
+    background: rgba(255,255,255,.6);
+  }
+  .cover-names {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    font-size: var(--type-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .cover-names .heart {
+    width: 64px; height: 64px;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+  .cover-date {
+    font-size: 42px;
+    color: var(--ink-soft);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    margin-top: 6px;
+  }
+  .cover-photo {
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 8px solid #fff;
+    box-shadow: 0 12px 40px rgba(40,50,20,.12);
+    background: var(--green-soft);
+    display: grid;
+    place-items: center;
+    color: var(--green-deep);
+    margin-bottom: 12px;
+  }
+  .cover-photo img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .cover-photo .placeholder {
+    font-size: 20px;
+    opacity: .55;
+    letter-spacing: .1em;
+  }
+  .cover-footnote {
+    position: absolute;
+    bottom: 60px; left: 50%; transform: translateX(-50%);
+    font-size: 24px;
+    color: var(--ink-faint);
+    letter-spacing: .3em;
+  }
+
+  /* leaf-decoration on cover */
+  .cover-leaf {
+    position: absolute;
+    color: var(--green);
+    opacity: .35;
+  }
+  .cover-leaf.tl { top: 80px;  left: 100px; transform: rotate(-18deg); }
+  .cover-leaf.br { bottom: 80px; right: 110px; transform: rotate(160deg); }
+
+  /* ─── 목차 ──────────────────────────── */
+  .agenda-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 80px;
+    margin-top: 70px;
+  }
+  .agenda-item {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    align-items: center;
+    gap: 32px;
+    padding: 28px 8px;
+    border-top: 1px solid var(--line);
+  }
+  .agenda-num {
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--green-deep);
+    font-feature-settings: "tnum";
+    letter-spacing: -0.02em;
+  }
+  .agenda-text {
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .agenda-sub {
+    font-size: 24px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* ─── 가족 소개 ────────────────────────── */
+  .family-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 80px;
+  }
+  .family-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 44px 32px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    position: relative;
+  }
+  .family-card.is-self {
+    background: linear-gradient(180deg, var(--green-pale), #fff 70%);
+    border-color: var(--green);
+  }
+  .family-avatar {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: var(--green-soft);
+    display: grid;
+    place-items: center;
+    margin-bottom: 28px;
+    color: var(--green-deep);
+  }
+  .family-card.is-self .family-avatar {
+    background: var(--green);
+    color: #fff;
+  }
+  .family-role {
+    font-size: var(--type-small);
+    color: var(--ink-soft);
+    font-weight: 500;
+    letter-spacing: .04em;
+    margin-bottom: 10px;
+  }
+  .family-card.is-self .family-role {
+    color: var(--green-deep);
+    font-weight: 600;
+  }
+  .family-name {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .family-year {
+    font-size: 26px;
+    color: var(--ink-soft);
+    font-feature-settings: "tnum";
+  }
+  .family-side-header {
+    display: flex;
+    align-items: baseline;
+    gap: 28px;
+  }
+  .family-side-en {
+    font-size: 26px;
+    color: var(--ink-faint);
+    letter-spacing: .2em;
+    font-weight: 400;
+  }
+
+  /* ─── 타임라인 ────────────────────────── */
+  .timeline {
+    margin-top: 80px;
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+  }
+  .timeline-rail {
+    position: absolute;
+    left: 40px; right: 40px;
+    top: 50%;
+    height: 3px;
+    background: var(--line);
+    border-radius: 2px;
+  }
+  .timeline-rail::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--green) 0%, var(--green) var(--progress, 50%), transparent var(--progress, 50%));
+    border-radius: 2px;
+  }
+  .timeline-items {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+  .timeline-item {
+    position: relative;
+    width: 280px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 40px;
+  }
+  .timeline-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 6px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--green);
+    position: relative;
+    z-index: 1;
+  }
+  .timeline-item.is-future .timeline-dot {
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--green);
+  }
+  .timeline-item.is-finale .timeline-dot {
+    background: var(--green-deep);
+    width: 36px; height: 36px;
+    box-shadow: 0 0 0 3px var(--green-deep), 0 0 0 9px var(--green-soft);
+  }
+  .timeline-card {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    box-sizing: border-box;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px 28px;
+    box-shadow: var(--shadow-card);
+  }
+  .timeline-item:not(.is-below) .timeline-card { bottom: calc(50% + 38px); }
+  .timeline-item.is-below      .timeline-card { top:    calc(50% + 38px); }
+  .timeline-item.is-finale .timeline-card {
+    background: var(--green-deep);
+    color: #fff;
+    border-color: var(--green-deep);
+  }
+  .timeline-date {
+    font-size: var(--type-small);
+    color: var(--green-deep);
+    font-weight: 600;
+    font-feature-settings: "tnum";
+    letter-spacing: .04em;
+    margin-bottom: 10px;
+  }
+  .timeline-item.is-finale .timeline-date { color: var(--green); }
+  .timeline-title {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .timeline-item.is-finale .timeline-title { color: #fff; }
+
+  /* ─── 사진 페이지 ────────────────────── */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 60px;
+    flex: 1;
+    min-height: 0;
+  }
+  .photo-frame {
+    background: var(--green-soft);
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow-card);
+  }
+  .photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-grid.single { grid-template-columns: 1fr; max-width: 1100px; margin-left: auto; margin-right: auto; }
+
+  /* ─── 인사 ────────────────────────── */
+  .closing {
+    background:
+      radial-gradient(1200px 700px at 50% 110%, var(--green-soft), transparent 60%),
+      var(--bg);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .closing-message {
+    font-size: 56px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    max-width: 1300px;
+    white-space: pre-line;
+  }
+  .closing-sign {
+    margin-top: 80px;
+    font-size: 38px;
+    color: var(--green-deep);
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  .closing-thanks {
+    margin-top: 40px;
+    font-size: 28px;
+    color: var(--ink-soft);
+    letter-spacing: .5em;
+    padding-left: .5em;
+  }
+
+  /* utility */
+  .grow { flex: 1; }
+</style>
+
+<script type="application/json" id="speaker-notes">[]</script>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════
+     데이터는 별도 파일(deck-data.js)에서 관리됩니다.
+     수정하실 때는 deck-data.js만 열어주세요.
+     ════════════════════════════════════════════════════ -->
+<script src="deck-data.js"></script>
+
+<!-- ════════════════════════════════════════════════════
+     슬라이드
+     ════════════════════════════════════════════════════ -->
+<deck-stage width="1920" height="1080">
+
+  <!-- 1. 표지 -->
+  <section class="slide cover" data-label="표지">
+    <svg class="cover-leaf tl" width="180" height="180" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M50 10 C 30 30, 20 60, 50 90 C 80 60, 70 30, 50 10 Z" fill="currentColor"/>
+      <path d="M50 10 L 50 90" stroke="#fff" stroke-width="1.5" opacity=".4"/>
+    </svg>
+    <svg class="cover-leaf br" width="220" height="220" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M50 10 C 30 30, 20 60, 50 90 C 80 60, 70 30, 50 10 Z" fill="currentColor"/>
+      <path d="M50 10 L 50 90" stroke="#fff" stroke-width="1.5" opacity=".4"/>
+    </svg>
+
+    <div class="cover-stack">
+      <div class="cover-photo" data-bind="coverPhotoSlot">
+        <span class="placeholder">PHOTO (선택)</span>
+      </div>
+
+      <div class="cover-label" data-bind="coverLabel">SANGGYEONRYE · 상견례</div>
+
+      <div class="cover-names">
+        <span data-bind="wedding.groomName">김민수</span>
+        <svg class="heart" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M50 85 C 20 65, 10 40, 25 25 C 35 15, 45 20, 50 35 C 55 20, 65 15, 75 25 C 90 40, 80 65, 50 85 Z"
+                fill="currentColor"/>
+        </svg>
+        <span data-bind="wedding.brideName">이지영</span>
+      </div>
+
+      <div class="cover-date" data-bind="wedding.dateLabel">2026. 10. 11</div>
+    </div>
+
+    <div class="cover-footnote" data-bind="wedding.dateSubtle">TWO THOUSAND TWENTY-SIX</div>
+  </section>
+
+  <!-- 2. 목차 -->
+  <section class="slide" data-label="오늘의 순서">
+    <span class="slide-eyebrow">CONTENTS</span>
+    <h1 class="slide-title">오늘 함께 나눌 <em>이야기</em></h1>
+    <p class="slide-subtitle">짧은 시간이지만 천천히 소개드리겠습니다.</p>
+
+    <div class="agenda-list" data-slot="agenda">
+      <!-- 자동 생성 -->
+    </div>
+  </section>
+
+  <!-- 3. 신랑 가족 -->
+  <section class="slide" data-label="신랑 가족">
+    <span class="slide-eyebrow" data-bind="groomFamily.sideEn">GROOM'S FAMILY</span>
+    <div class="family-side-header">
+      <h1 class="slide-title"><em data-bind="groomFamily.side">신랑</em> 가족 소개</h1>
+    </div>
+    <p class="slide-subtitle">함께 자리에 모신 신랑 측 가족입니다.</p>
+    <div class="family-grid" data-slot="groomFamily">
+      <!-- 자동 생성 -->
+    </div>
+  </section>
+
+  <!-- 4. 신부 가족 -->
+  <section class="slide" data-label="신부 가족">
+    <span class="slide-eyebrow" data-bind="brideFamily.sideEn">BRIDE'S FAMILY</span>
+    <div class="family-side-header">
+      <h1 class="slide-title"><em data-bind="brideFamily.side">신부</em> 가족 소개</h1>
+    </div>
+    <p class="slide-subtitle">함께 자리에 모신 신부 측 가족입니다.</p>
+    <div class="family-grid" data-slot="brideFamily">
+      <!-- 자동 생성 -->
+    </div>
+  </section>
+
+  <!-- 5. 지나온 시간 -->
+  <section class="slide" data-label="지나온 시간">
+    <span class="slide-eyebrow">SO FAR</span>
+    <h1 class="slide-title">함께 준비해 온 <em>시간</em></h1>
+    <p class="slide-subtitle">두 사람이 결혼을 약속하고 지금까지 걸어온 길입니다.</p>
+    <div class="timeline" data-slot="done">
+      <div class="timeline-rail" style="--progress: 100%"></div>
+      <div class="timeline-items"></div>
+    </div>
+  </section>
+
+  <!-- 6. 앞으로 -->
+  <section class="slide" data-label="앞으로">
+    <span class="slide-eyebrow">WHAT'S NEXT</span>
+    <h1 class="slide-title">앞으로 <em>함께할</em> 시간</h1>
+    <p class="slide-subtitle">결혼식까지 차분히 준비해 가겠습니다.</p>
+    <div class="timeline" data-slot="todo">
+      <div class="timeline-rail" style="--progress: 0%"></div>
+      <div class="timeline-items"></div>
+    </div>
+  </section>
+
+  <!-- 7. 사진 (조건부) -->
+  <section class="slide" data-label="우리" id="slide-photos">
+    <span class="slide-eyebrow">US</span>
+    <h1 class="slide-title">우리 <em>두 사람</em></h1>
+    <p class="slide-subtitle">함께해 온 시간을 사진으로 전합니다.</p>
+    <div class="photo-grid" data-slot="photos"></div>
+  </section>
+
+  <!-- 8. 인사 -->
+  <section class="slide closing" data-label="인사">
+    <div class="closing-message" data-bind="closing.message">오늘 귀한 자리에 함께해 주셔서 감사합니다.</div>
+    <div class="closing-sign" data-bind="closing.sign">김민수 · 이지영 드림</div>
+    <div class="closing-thanks" data-bind="closing.thanks">감사합니다</div>
+  </section>
+
+</deck-stage>
+
+<script>
+/* ────────────────────────────────────────────
+   데이터 → 슬라이드 바인딩
+   ──────────────────────────────────────────── */
+(function () {
+  const DATA = window.DECK_DATA;
+  if (!DATA) {
+    console.error('[deck] window.DECK_DATA not found — deck-data.js가 로드되지 않았습니다.');
+    return;
+  }
+
+  // (1) 단순 텍스트 바인딩  data-bind="path.to.value"
+  function readPath(obj, path) {
+    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+  }
+  document.querySelectorAll('[data-bind]').forEach(el => {
+    const key = el.getAttribute('data-bind');
+    if (key === 'coverPhotoSlot') return; // 별도 처리
+    const v = readPath(DATA, key);
+    if (v == null || v === '') return;
+    el.textContent = v;
+  });
+
+  // (2) 표지 사진 — 비어있으면 영역 자체를 숨김
+  const coverPhotoEl = document.querySelector('[data-bind="coverPhotoSlot"]');
+  if (DATA.coverPhoto && DATA.coverPhoto.trim()) {
+    const img = document.createElement('img');
+    img.src = DATA.coverPhoto;
+    img.alt = '';
+    coverPhotoEl.innerHTML = '';
+    coverPhotoEl.appendChild(img);
+  } else {
+    coverPhotoEl.remove();
+  }
+
+  // (3) 목차
+  const agendaSlot = document.querySelector('[data-slot="agenda"]');
+  DATA.agenda.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'agenda-item';
+    row.innerHTML = `
+      <div class="agenda-num">${String(i + 1).padStart(2, '0')}</div>
+      <div>
+        <div class="agenda-text">${item.title}</div>
+        <div class="agenda-sub">${item.sub || ''}</div>
+      </div>`;
+    agendaSlot.appendChild(row);
+  });
+
+  // (4) 가족 카드 (avatar SVG)
+  const avatarSvg = `
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="24" r="11" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M12 54 C 14 42, 22 38, 32 38 C 42 38, 50 42, 52 54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    </svg>`;
+  function renderFamily(slotSelector, family) {
+    const slot = document.querySelector(slotSelector);
+    family.members.forEach(m => {
+      const card = document.createElement('div');
+      card.className = 'family-card' + (m.self ? ' is-self' : '');
+      card.innerHTML = `
+        <div class="family-avatar">${avatarSvg}</div>
+        <div class="family-role">${m.role}</div>
+        <div class="family-name">${m.name}</div>
+        <div class="family-year">${m.year}</div>`;
+      slot.appendChild(card);
+    });
+  }
+  renderFamily('[data-slot="groomFamily"]', DATA.groomFamily);
+  renderFamily('[data-slot="brideFamily"]', DATA.brideFamily);
+
+  // (5) 타임라인
+  function renderTimeline(slotSelector, items, opts = {}) {
+    const slot = document.querySelector(slotSelector + ' .timeline-items');
+    items.forEach((it, i) => {
+      const wrap = document.createElement('div');
+      const isFuture = opts.future && !it.finale;
+      const isFinale = it.finale;
+      const isBelow = i % 2 === 1; // 짝수 인덱스: 위, 홀수 인덱스: 아래
+      wrap.className = 'timeline-item'
+        + (isBelow ? ' is-below' : '')
+        + (isFuture ? ' is-future' : '')
+        + (isFinale ? ' is-finale' : '');
+      wrap.innerHTML = `
+        <div class="timeline-card">
+          <div class="timeline-date">${it.date}</div>
+          <div class="timeline-title">${it.title}</div>
+        </div>
+        <div class="timeline-dot"></div>`;
+      slot.appendChild(wrap);
+    });
+  }
+  renderTimeline('[data-slot="done"]',  DATA.doneItems);
+  renderTimeline('[data-slot="todo"]',  DATA.todoItems, { future: true });
+
+  // (6) 사진 페이지 — 비어있으면 슬라이드 자체를 제거
+  const photos = (DATA.photos || []).filter(p => p && p.trim());
+  const photoSlide = document.getElementById('slide-photos');
+  if (photos.length === 0) {
+    photoSlide.remove();
+  } else {
+    const slot = photoSlide.querySelector('[data-slot="photos"]');
+    if (photos.length === 1) slot.classList.add('single');
+    photos.forEach(src => {
+      const frame = document.createElement('div');
+      frame.className = 'photo-frame';
+      frame.innerHTML = `<img src="${src}" alt="" />`;
+      slot.appendChild(frame);
+    });
+  }
+})();
+</script>
+
+<!-- Tweaks 패널 -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<div id="tweaks-root"></div>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "palette": [
+    "#9CC57C",
+    "#3E6B2B",
+    "#E5EFD3"
+  ],
+  "titleScale": 1,
+  "showAgenda": true,
+  "showLeafDecor": true
+}/*EDITMODE-END*/;
+
+const PALETTES = [
+  ["#B6D472", "#5C7A2E", "#EDF4D6"],  // 연두 (기본)
+  ["#9CC57C", "#3E6B2B", "#E5EFD3"],  // 진한 연두
+  ["#D4E2A1", "#6F8E3F", "#F1F6DE"],  // 옅은 연두
+  ["#A8D8B9", "#3F7A55", "#DDEEDC"]   // 민트-연두
+];
+
+function TweaksApp() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  React.useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty('--green', t.palette[0]);
+    root.style.setProperty('--green-deep', t.palette[1]);
+    root.style.setProperty('--green-soft', t.palette[2]);
+    // pale = soft 약간 더 옅게 — 그냥 동일하게
+    root.style.setProperty('--green-pale', t.palette[2]);
+
+    root.style.setProperty('--type-title', (68 * t.titleScale) + 'px');
+    root.style.setProperty('--type-display', (112 * t.titleScale) + 'px');
+    root.style.setProperty('--type-section', (52 * t.titleScale) + 'px');
+
+    // 목차 슬라이드 표시/숨김
+    const agenda = document.querySelector('section[data-label="오늘의 순서"]');
+    if (agenda) agenda.style.display = t.showAgenda ? '' : 'none';
+
+    // 표지 잎사귀 장식
+    document.querySelectorAll('.cover-leaf').forEach(el => {
+      el.style.display = t.showLeafDecor ? '' : 'none';
+    });
+  }, [t]);
+
+  return (
+    <TweaksPanel title="디자인 조정">
+      <TweakSection label="색상">
+        <TweakColor label="키 컬러" value={t.palette} onChange={v => setTweak('palette', v)} options={PALETTES} />
+      </TweakSection>
+      <TweakSection label="타이포">
+        <TweakSlider label="제목 크기" value={t.titleScale} onChange={v => setTweak('titleScale', v)} min={0.8} max={1.2} step={0.05} />
+      </TweakSection>
+      <TweakSection label="구성">
+        <TweakToggle label="목차 슬라이드" value={t.showAgenda} onChange={v => setTweak('showAgenda', v)} />
+        <TweakToggle label="표지 잎사귀 장식" value={t.showLeafDecor} onChange={v => setTweak('showLeafDecor', v)} />
+      </TweakSection>
+    </TweaksPanel>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<TweaksApp />);
+</script>
+
+<script src="deck-stage.js"></script>
+</body>
+</html>
